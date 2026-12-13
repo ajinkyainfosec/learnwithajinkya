@@ -4,12 +4,18 @@
 <head>
   <meta charset=utf8>
   <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <style>
     :root {
       color-scheme: light;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    :root[data-theme=dark] {
+      color-scheme: dark;
     }
 
     html {
@@ -20,8 +26,8 @@
       margin: 0;
       padding: 0;
       font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #fff;
-      color: #000
+      background: Canvas;
+      color: CanvasText
     }
 
     img {
@@ -68,6 +74,24 @@
       --orange: #d97706;
       --orange-lt: #fffbeb;
 
+      --on-accent: #fff;
+      --nav-bg: rgba(248, 249, 251, 0.9);
+      --photo-caption: rgba(255, 255, 255, 0.94);
+      --orange-bd: #fde68a;
+      --accent-bd: #bfdbfe;
+      --purple-bd: #ddd6fe;
+      --purple-bg: #f5f3ff;
+      --purple: #7c3aed;
+      --yellow-bg: #fefce8;
+      --yellow: #ca8a04;
+      --yellow-bd: #fef08a;
+      --pink-bg: #fff1f2;
+      --pink: #e11d48;
+      --pink-bd: #fecdd3;
+      --photo-halo: #dbeafe;
+      --experience-hover: #f5f8ff;
+      --project-hover: #f7f9ff;
+
       --sans: 'DM Sans', sans-serif;
       --mono: 'DM Mono', monospace;
       --radius: 10px;
@@ -75,6 +99,45 @@
       --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
       --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
       --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #111827;
+      --bg-tint: #152036;
+      --bg-card: #1b263b;
+      --border: #354663;
+      --border-2: #4a5e7f;
+      --text: #eef3fd;
+      --text-2: #c4d0e3;
+      --text-3: #9eafc8;
+      --accent: #93c5fd;
+      --accent-2: #bfdbfe;
+      --accent-lt: #203451;
+      --on-accent: #111d33;
+      --green: #86efac;
+      --green-lt: #183829;
+      --green-bd: #3b7655;
+      --orange: #fbbf76;
+      --orange-lt: #3b2a1b;
+      --orange-bd: #735139;
+      --accent-bd: #4c709d;
+      --purple-bg: #30254c;
+      --purple: #d8b4fe;
+      --purple-bd: #69568a;
+      --yellow-bg: #3a301b;
+      --yellow: #fde68a;
+      --yellow-bd: #796331;
+      --pink-bg: #402638;
+      --pink: #fda4af;
+      --pink-bd: #7a4c65;
+      --nav-bg: rgba(17, 24, 39, 0.94);
+      --photo-caption: rgba(27, 38, 59, 0.96);
+      --photo-halo: #293f63;
+      --experience-hover: #20314c;
+      --project-hover: #202e49;
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.2);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.24);
+      --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.32);
     }
 
     /* ─── Reset ──────────────────────────────────────────────── */
@@ -181,7 +244,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
     }
 
     .btn-primary:hover {
@@ -204,7 +267,7 @@
 
     .btn-nav {
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
       padding: 8px 18px;
       font-size: 0.84rem;
     }
@@ -231,7 +294,7 @@
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(248, 249, 251, 0.9);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -274,6 +337,29 @@
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .theme-toggle {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 36px;
+      height: 36px;
+      border: 1px solid var(--border-2);
+      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      font: 1.15rem/1 var(--sans);
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-lt);
+      color: var(--accent);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     .hamburger {
@@ -482,7 +568,7 @@
     }
 
     .p-badge.top5 {
-      border-color: #fde68a;
+      border-color: var(--orange-bd);
     }
 
     .p-badge.hids {
@@ -578,7 +664,7 @@
 
     .chip {
       background: var(--accent-lt);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-bd);
       color: var(--accent);
       padding: 4px 12px;
       border-radius: 100px;
@@ -717,7 +803,7 @@
 
     .jt-card-active {
       border-color: rgba(37, 99, 235, 0.3);
-      background: linear-gradient(135deg, #fff 0%, #f5f8ff 100%);
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--experience-hover) 100%);
     }
 
     .jt-card-goal {
@@ -742,13 +828,13 @@
     .jt-tag.active-tag {
       background: var(--accent-lt);
       color: var(--accent);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-bd);
     }
 
     .jt-tag.goal-tag {
       background: var(--orange-lt);
       color: var(--orange);
-      border: 1px solid #fde68a;
+      border: 1px solid var(--orange-bd);
     }
 
     .jt-card h3 {
@@ -820,9 +906,9 @@
     }
 
     .exp-logo.ikf {
-      background: #eff6ff;
+      background: var(--accent-lt);
       color: var(--accent);
-      border: 1.5px solid #bfdbfe;
+      border: 1.5px solid var(--accent-bd);
     }
 
     .exp-logo.csrbox {
@@ -906,7 +992,7 @@
     }
 
     .bullet-cat.security {
-      background: #eff6ff;
+      background: var(--accent-lt);
       color: var(--accent);
     }
 
@@ -1030,7 +1116,7 @@
 
     .proj-card.proj-featured {
       border-color: rgba(37, 99, 235, 0.25);
-      background: linear-gradient(135deg, #fff 0%, #f7f9ff 100%);
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--project-hover) 100%);
     }
 
     .proj-top {
@@ -1050,7 +1136,7 @@
       font-size: 0.7rem;
       font-family: var(--mono);
       background: var(--accent-lt);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-bd);
       color: var(--accent);
       padding: 2px 8px;
       border-radius: 4px;
@@ -1174,7 +1260,7 @@
     .thm-logo-wrap {
       width: 44px;
       height: 44px;
-      background: #f0fdf4;
+      background: var(--green-lt);
       border: 1.5px solid var(--green-bd);
       border-radius: 10px;
       display: flex;
@@ -1331,7 +1417,7 @@
     .cert-logo.isc2 {
       background: var(--accent-lt);
       color: var(--accent);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-bd);
     }
 
     .cert-logo.thm-cert {
@@ -1342,21 +1428,21 @@
     }
 
     .cert-logo.az {
-      background: #f5f3ff;
-      color: #7c3aed;
-      border: 1px solid #ddd6fe;
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid var(--purple-bd);
     }
 
     .cert-logo.g {
-      background: #fefce8;
-      color: #ca8a04;
-      border: 1px solid #fef08a;
+      background: var(--yellow-bg);
+      color: var(--yellow);
+      border: 1px solid var(--yellow-bd);
     }
 
     .cert-logo.net {
-      background: #fff1f2;
-      color: #e11d48;
-      border: 1px solid #fecdd3;
+      background: var(--pink-bg);
+      color: var(--pink);
+      border: 1px solid var(--pink-bd);
     }
 
     .cert-issuer {
@@ -1393,7 +1479,7 @@
 
     .cert-status.training {
       background: var(--accent-lt);
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--accent-bd);
       color: var(--accent);
     }
 
@@ -1444,7 +1530,7 @@
     .edu-tag.current-tag {
       background: var(--accent-lt);
       color: var(--accent);
-      border-color: #bfdbfe;
+      border-color: var(--accent-bd);
     }
 
     .edu-card h3 {
@@ -1642,7 +1728,7 @@
       }
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 980px) {
       .nav-links {
         display: none;
       }
@@ -1668,6 +1754,14 @@
         font-size: 0.95rem;
       }
 
+      .theme-toggle {
+        margin-left: auto;
+      }
+
+      .theme-toggle:not([hidden]) + .hamburger {
+        margin-left: 0;
+      }
+
       .hamburger {
         display: flex;
       }
@@ -1675,7 +1769,9 @@
       .btn-nav {
         display: none;
       }
+    }
 
+    @media (max-width: 768px) {
       .section {
         padding: 68px 0;
       }
@@ -1942,8 +2038,8 @@
       position: absolute;
       inset: 18px -18px -18px 18px;
       border-radius: 24px;
-      background: linear-gradient(135deg, var(--accent-lt), #dbeafe);
-      border: 1.5px solid #bfdbfe;
+      background: linear-gradient(135deg, var(--accent-lt), var(--photo-halo));
+      border: 1.5px solid var(--accent-bd);
       z-index: -1;
     }
 
@@ -1962,7 +2058,7 @@
       padding: 12px 16px;
       border: 1px solid var(--border);
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--photo-caption);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       box-shadow: var(--shadow);
@@ -2015,7 +2111,7 @@
       object-fit: cover;
       object-position: center 15%;
       border: 6px solid var(--bg-card);
-      box-shadow: 0 0 0 2px #bfdbfe, 0 0 0 14px var(--accent-lt), var(--shadow-lg);
+      box-shadow: 0 0 0 2px var(--accent-bd), 0 0 0 14px var(--accent-lt), var(--shadow-lg);
     }
 
     .photo-card figcaption {
@@ -2082,6 +2178,9 @@
         <a href="https://blog.learnwithajinkya.dev/">Blog</a>
       </nav>
       <a href="ajinkya-resume.pdf" download class="btn btn-nav">Download CV</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <span aria-hidden="true">☾</span>
+      </button>
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
